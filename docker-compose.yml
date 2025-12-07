@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    command: npm start
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/backend
+      - backend-node-modules:/backend/node_modules
+      - sqlite-data:/backend/src/db
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - sqlite
+
+  web:
+    build: 
+      context: ./web-app
+      dockerfile: Dockerfile
+    command: ["npm", "run", "dev"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web-app:/web-app
+      - /web-app/node_modules
+    depends_on:
+      - backend
+
+  sqlite:
+    image: nouchka/sqlite3
+    volumes:
+      - sqlite-data:/data
+
+volumes:
+  sqlite-data:
+  backend-node-modules:
+  web-node-modules:
