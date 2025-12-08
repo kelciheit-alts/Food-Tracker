@@ -23,7 +23,7 @@ Project Members:
 
 
 # Branch:
-
+```
 project-root/
 │
 ├── .devcontainer/
@@ -35,33 +35,82 @@ project-root/
 ├── backend/
 │   ├── Dockerfile
 │   ├── package.json
+│   ├── package-lock.json
 │   ├── src/
 │   │   ├── index.js
 │   │   ├── db/
 │   │   │   ├── database.js
 │   │   │   └── schema.sql
+│   │   ├── middleware/
+│   │   │   └── authMiddleware.js
 │   │   ├── models/
-│   │   │   └── Task.js
+│   │   │   ├── FoodEntry.js
+│   │   │   ├── Goal.js
+│   │   │   ├── Meal.js
+│   │   │   └── User.js
 │   │   ├── repositories/
-│   │   │   └── TaskRepository.js
+│   │   │   ├── FoodEntryRepository.js
+│   │   │   ├── GoalRepository.js
+│   │   │   ├── MealRepository.js
+│   │   │   └── UserRepository.js
 │   │   └── controllers/
-│   │       └── TaskController.js
+│   │       ├── AuthController.js
+│   │       ├── FoodEntryController.js
+│   │       ├── GoalController.js
+│   │       └── MealController.js
 │   └── tests/
 │
 ├── web-app/
 │   ├── Dockerfile
 │   ├── package.json
-│   ├── public/
-│   └── src/
-│       ├── data/
-│       │   ├── models/Task.ts
-│       │   ├── repositories/TaskRepository.ts
-│       │   └── api.ts
-│       ├── viewmodels/
-│       │   └── useTasksVM.ts
-│       ├── views/
-│       │   └── TaskList.tsx
-│       └── App.tsx
+│   ├── package-lock.json
+│   ├── index.html
+│   ├── vite.config.ts
+│   ├── src/
+│   │   ├── data/
+│   │   │   ├── models/
+│   │   │   │   ├── DayMealData.ts
+│   │   │   │   ├── FoodEntry.ts
+│   │   │   │   ├── Meal.ts
+│   │   │   │   ├── MealTemplate.ts
+│   │   │   │   ├── User.ts
+│   │   │   │   └── UserGoals.ts
+│   │   │   ├── repositories/
+│   │   │   │   ├── authStorage.ts
+│   │   │   │   ├── goalStorage.ts
+│   │   │   │   ├── mealStorage.ts
+│   │   │   │   ├── mealTemplateStorage.ts
+│   │   │   │   └── api.ts
+│   │   ├── styles/
+│   │   │   └── global.css
+│   │   ├── viewmodels/
+│   │   │   ├── CalendarPageVM.ts
+│   │   │   ├── DailyMealTrackerVM.ts
+│   │   │   ├── GoalsConfigVM.ts
+│   │   │   ├── HomePageVM.ts
+│   │   │   ├── LoginPageVM.ts
+│   │   │   ├── MealPageVM.ts
+│   │   │   ├── MealSectionVM.ts
+│   │   │   ├── NavigationVM.ts
+│   │   │   ├── SavedMealsPanelVM.ts
+│   │   │   └── SignUpPageVM.ts
+│   │   ├── views/
+│   │   │   ├── components/
+│   │   │   │   ├── figma/
+│   │   │   │   ├── ui/
+│   │   │   │   ├── CalendarPage.tsx
+│   │   │   │   ├── DailyMealTracker.tsx
+│   │   │   │   ├── ForgotPasswordPage.tsx
+│   │   │   │   ├── GoalsConfig.tsx
+│   │   │   │   ├── HomePage.tsx
+│   │   │   │   ├── LoginPage.tsx
+│   │   │   │   ├── MealPage.tsx
+│   │   │   │   ├── MealSection.tsx
+│   │   │   │   ├── Navigation.tsx
+│   │   │   │   ├── SavedMealPanel.tsx
+│   │   │   │   ├── SignUpPage.tsx
+│   │   │   │   └── TaskList.tsx
+│   │   └── App.tsx
 │
 └── ios-app/
     ├── TaskApp/
@@ -73,6 +122,7 @@ project-root/
     │   └── Services/
     │       └── API.swift
     └── Package.swift
+```
 
 
 # Used Technologies:
