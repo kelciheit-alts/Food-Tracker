@@ -1,0 +1,17 @@
+# Django
+db.sqlite3
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+package-lock.json
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log

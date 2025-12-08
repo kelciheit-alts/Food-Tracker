@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from 'lucide-react';
-import { getDailyTotals } from '../utils/mealStorage';
+import { getDailyTotals } from '../../data/repositories/mealStorage';
 
 interface CalendarPageProps {
   userId: string;

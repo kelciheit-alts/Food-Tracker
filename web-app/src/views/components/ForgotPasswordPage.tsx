@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Utensils, ArrowLeft, CheckCircle } from 'lucide-react';
-import { findUserByEmail, updateUserPassword } from '../utils/authStorage';
+import { findUserByEmail, updateUserPassword } from '../../data/repositories/authStorage';
 
 interface ForgotPasswordPageProps {
   onBackToLogin: () => void;

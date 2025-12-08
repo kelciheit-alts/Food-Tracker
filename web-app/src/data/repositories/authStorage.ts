@@ -1,9 +1,4 @@
-export interface User {
-  id: string;
-  email: string;
-  password: string;
-  createdAt: string;
-}
+import { User } from '../models/User';
 
 // Get all users
 export const getAllUsers = (): User[] => {

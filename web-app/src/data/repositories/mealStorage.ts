@@ -1,26 +1,5 @@
-export interface FoodEntry {
-  id: string;
-  name: string;
-  calories: number;
-  protein: number;
-  carbs: number;
-  fat: number;
-  sodium: number;
-  sugar: number;
-  serving: string;
-}
-
-export interface Meal {
-  id: string;
-  name: string;
-  foods: FoodEntry[];
-  isExpanded: boolean;
-}
-
-export interface DayMealData {
-  meals: Meal[];
-  customFoods: FoodEntry[];
-}
+import { FoodEntry } from '../models/FoodEntry';
+import { DayMealData } from '../models/DayMealData';
 
 // Get date key for storage
 const getDateKey = (date: Date): string => {

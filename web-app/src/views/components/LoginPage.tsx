@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Utensils } from 'lucide-react';
-import { authenticateUser } from '../utils/authStorage';
+import { authenticateUser } from '../../data/repositories/authStorage';
 
 interface LoginPageProps {
   onLogin: (email: string) => void;

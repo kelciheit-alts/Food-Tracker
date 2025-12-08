@@ -9,6 +9,36 @@ import { DailyMealTracker } from './views/components/DailyMealTracker';
 import { Navigation } from './views/components/Navigation';
 import { getCurrentUser, setCurrentUser, clearCurrentUser, findUserByEmail } from './data//repositories/authStorage';
 
+// Backend API helpers
+async function apiLogin(email: string, password: string) {
+const res = await fetch('/api/auth/login', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ email, password })
+});
+return res.ok ? res.json() : null;
+}
+
+
+async function apiSignUp(email: string, password: string) {
+const res = await fetch('/api/auth/signup', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ email, password })
+});
+return res.ok ? res.json() : null;
+}
+
+
+async function apiGetSession() {
+const res = await fetch('/api/auth/session');
+return res.ok ? res.json() : null;
+}
+
+
+async function apiLogout() {
+await fetch('/api/auth/logout', { method: 'POST' });
+}
 type Page = 'login' | 'signup' | 'forgotPassword' | 'home' | 'calendar' | 'meal' | 'tracker';
 
 export default function App() {

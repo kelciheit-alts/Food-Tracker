@@ -48,19 +48,38 @@ project-root/
 │   │       └── TaskController.js
 │   └── tests/
 │
-├── web-app/
+web-app/
 │   ├── Dockerfile
 │   ├── package.json
 │   ├── public/
 │   └── src/
 │       ├── data/
 │       │   ├── models/Task.ts
-│       │   ├── repositories/TaskRepository.ts
+│       │   ├── repositories/authStorage.ts 
+│       │   ├── repositories/goalStorage.ts 
+│       │   ├── repositories/mealStorage.ts 
+│       │   ├── repositories/mealTemplateStorage.ts 
 │       │   └── api.ts
+│       ├── styles/
+│       │   └── global.css
 │       ├── viewmodels/
 │       │   └── useTasksVM.ts
 │       ├── views/
-│       │   └── TaskList.tsx
+│       │   └── components/
+│       │   │   └── figma/
+│       │   │   └── ui/
+│       │   │   └── CalendarPage.tsx
+│       │   │   └── DailyMealTracker.tsx
+│       │   │   └── ForgotPasswordPage.tsx
+│       │   │   └── GoalsConfig.tsx
+│       │   │   └── HomePage.tsx
+│       │   │   └── LoginPage.tsx
+│       │   │   └── MealPage.tsx
+│       │   │   └── MealSection.tsx
+│       │   │   └── Navigation.tsx
+│       │   │   └── SavedMealPanel.tsx
+│       │   │   └── SignUpPage.tsx
+│       │   │   └── TaskList.tsx
 │       └── App.tsx
 │
 └── ios-app/

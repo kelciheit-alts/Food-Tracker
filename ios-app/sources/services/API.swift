@@ -11,13 +11,14 @@ class API {
         return try JSONDecoder().decode([Task].self, from: data)
     }
 
-    func createTask(title: String) async throws -> Task {
-        var req = URLRequest(url: base.appendingPathComponent("tasks"))
-        req.httpMethod = "POST"
-        req.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.httpBody = try JSONEncoder().encode(["title": title])
+    func fetchMeals(date: String, token: String) async throws -> [Meal] {
+        let url = URL(string: "\(baseURL)/meals/\(date)")!
 
-        let (data, _) = try await URLSession.shared.data(for: req)
-        return try JSONDecoder().decode(Task.self, from: data)
+        var request = URLRequest(url: url)
+        request.addValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+
+        let (data, _) = try await URLSession.shared.data(for: request)
+        return try JSONDecoder().decode([Meal].self, from: data)
     }
+
 }

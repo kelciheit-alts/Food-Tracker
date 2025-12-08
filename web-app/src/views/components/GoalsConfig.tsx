@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { X, Target } from 'lucide-react';
-import { UserGoals, getUserGoals, saveUserGoals } from '../utils/goalsStorage';
+import { getUserGoals, saveUserGoals } from '../../data/repositories/goalsStorage';
+import { UserGoals } from '../../data/models/UserGoals';
+
 
 interface GoalsConfigProps {
   userId: string;

@@ -4,13 +4,13 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Legend } from 'recharts';
 import { MealSection } from './MealSection';
 import { SavedMealsPanel } from './SavedMealsPanel';
 import { 
-  FoodEntry, 
-  Meal, 
   getAllFoods, 
   getMealDataForDate, 
   saveMealDataForDate,
   saveCustomFood 
-} from '../utils/mealStorage';
+} from '../../data/repositories/mealStorage';
+import { Meal } from '../../data/models/Meal';
+import { FoodEntry } from '../../data/models/FoodEntry';
 
 interface DailyMealTrackerProps {
   userId: string;

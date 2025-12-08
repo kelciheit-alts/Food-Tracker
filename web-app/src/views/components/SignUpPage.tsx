@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Utensils, ArrowLeft } from 'lucide-react';
-import { findUserByEmail, saveUser } from '../utils/authStorage';
+import { findUserByEmail, saveUser } from '../../data/repositories/authStorage';
 
 interface SignUpPageProps {
   onSignUp: (email: string) => void;

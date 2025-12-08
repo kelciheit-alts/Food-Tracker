@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronUp, Edit2, Trash2, Plus, X, Search, Save, ArrowUp, ArrowDown } from 'lucide-react';
-import { saveMealTemplate } from '../utils/mealTemplateStorage';
+import { saveMealTemplate } from '../../data/repositories/mealTemplateStorage';
 
 interface FoodEntry {
   id: string;

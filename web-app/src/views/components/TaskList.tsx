@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useTasksVM } from "../viewmodels/useTasksVM";
+import { useTasksVM } from "../../viewmodels/useTasksVM";
 
 export default function TaskList() {
   const { tasks, load, addTask } = useTasksVM();

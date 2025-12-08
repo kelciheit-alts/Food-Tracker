@@ -1,5 +1,5 @@
 {
-  "name": "FullStack-MVVM",
+  "name": "FoodTracker",
   "dockerComposeFile": "../docker-compose.yml",
   "service": "backend",
   "workspaceFolder": "/app",

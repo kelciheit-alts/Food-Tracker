@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Plus, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
-import { getMealTemplates, deleteMealTemplate, MealTemplate } from '../utils/mealTemplateStorage';
-import { FoodEntry } from '../utils/mealStorage';
+import { getMealTemplates, deleteMealTemplate } from '../../data/repositories/mealTemplateStorage';
+import { MealTemplate } from '../../data/models/MealTemplate';
+import { FoodEntry } from '../../data/models/FoodEntry';
 
 interface SavedMealsPanelProps {
   userId: string;

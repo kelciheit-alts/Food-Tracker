@@ -1,7 +1,7 @@
 import { ChefHat, TrendingUp, ArrowUp, ArrowDown } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Line, LineChart } from 'recharts';
-import { getMealDataForDate, getDailyTotals } from '../utils/mealStorage';
-import { getUserGoals } from '../utils/goalsStorage';
+import { getMealDataForDate, getDailyTotals } from '../../data/repositories/mealStorage';
+import { getUserGoals } from '../../data/repositories/goalsStorage';
 import { GoalsConfig } from './GoalsConfig';
 import { useState } from 'react';
 
@@ -103,7 +103,7 @@ export function HomePage({ userId, onNavigate }: HomePageProps) {
             <TrendingUp className="w-5 h-5 text-green-500" />
           </div>
           <div className="flex items-center justify-center relative">
-            <ResponsiveContainer width="100%" height={180}>
+            <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
                   data={macroData}
@@ -316,7 +316,7 @@ export function HomePage({ userId, onNavigate }: HomePageProps) {
               ))}
             </div>
 
-            <div className="grid grid-cols-7 gap-2">
+            <div className="grid grid-cols-7 gap-2 mb-4 w-full">
               {weekDays.map((date, idx) => (
                 <button
                   key={idx}

@@ -1,11 +1,4 @@
-export interface UserGoals {
-  maxCalories: number;
-  maxProtein: number;
-  maxCarbs: number;
-  maxFat: number;
-  maxSodium: number;
-  maxSugar: number;
-}
+import { UserGoals } from '../models/UserGoals';
 
 const DEFAULT_GOALS: UserGoals = {
   maxCalories: 2000,

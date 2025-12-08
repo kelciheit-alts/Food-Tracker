@@ -1,11 +1,4 @@
-import { FoodEntry } from './mealStorage';
-
-export interface MealTemplate {
-  id: string;
-  name: string;
-  foods: FoodEntry[];
-  createdAt: string;
-}
+import { MealTemplate } from '../models/MealTemplate';
 
 // Get user-specific storage key
 const getUserStorageKey = (userId: string): string => {
