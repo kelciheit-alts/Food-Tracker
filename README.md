@@ -164,6 +164,7 @@ To start project, navigate to root project folder via terminal and enter:
 - docker-compose build
 - docker-compose up
 
+May need Node.js to be properly installed.
 Frontend will be on (http://localhost:3000/)
 Backend (not viewable atm) will be on (http://localhost:8000/)
 
