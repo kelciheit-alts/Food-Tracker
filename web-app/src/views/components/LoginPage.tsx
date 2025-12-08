@@ -59,7 +59,13 @@ export function LoginPage({ onLogin, onNavigateToSignUp, onNavigateToForgotPassw
             </h1>
           </div>
           <div className="bg-[#D4C5E8] px-6 py-4">
-            <h1 className="text-7xl md:text-8xl italic text-[#2C3E5C] tracking-tight">
+            <h1 className="text-7xl md:text-8xl italic text-[#2C3E5C] tracking-tight"
+            style={{
+                WebkitTextStroke: '3px #76458aff',
+                WebkitTextFillColor: 'black',
+                color: 'black'
+              }}
+            >
               TRACKER.
             </h1>
           </div>

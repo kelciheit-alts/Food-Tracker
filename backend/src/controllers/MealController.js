@@ -1,12 +1,32 @@
-const TaskRepo = require("../repositories/TaskRepository");
+const Meal = require("../models/Meal");
+const MealFood = require("../models/MealFood");
+const Food = require("../models/FoodEntry");
 
-module.exports = {
-  async getAll(req, res) {
-    res.json(await TaskRepo.getAll());
-  },
+exports.getMealsForDate = async (req, res) => {
+  const { userId, date } = req.params;
 
-  async create(req, res) {
-    const { title } = req.body;
-    res.json(await TaskRepo.create(title));
+  const meals = await Meal.findAll({ where: { userId, date } });
+  if (meals.length === 0) {
+    return res.status(404).json({ message: "No meals found for this date" });
   }
+
+  res.json(meals);
+};
+
+exports.createMealsForDate = async (req, res) => {
+  const { userId, date } = req.params;
+  const { meals } = req.body;
+
+  await Meal.destroy({ where: { userId, date } });
+
+  meals.forEach(async (meal) => {
+    const newMeal = await Meal.create({ name: meal.name, userId, date });
+
+    meal.foods.forEach(async (food) => {
+      const foodItem = await Food.findByPk(food.id);
+      await MealFood.create({ mealId: newMeal.id, foodId: foodItem.id });
+    });
+  });
+
+  res.json({ message: "Meals saved successfully!" });
 };

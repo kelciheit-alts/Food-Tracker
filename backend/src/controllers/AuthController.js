@@ -1,38 +1,40 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const UserRepository = require("../repositories/UserRepository");
+const User = require("../models/User");
 
-const SECRET = process.env.JWT_SECRET || "dev_secret_key";
+// JWT secret (you should store it in .env)
+const JWT_SECRET = "your_jwt_secret";
 
-module.exports = {
-  async register(req, res) {
-    const { email, password } = req.body;
+// Register a user
+exports.register = async (req, res) => {
+  const { email, password } = req.body;
 
-    const existing = await UserRepository.findByEmail(email);
-    if (existing) return res.status(400).json({ error: "Email already taken" });
-
-    const hash = await bcrypt.hash(password, 10);
-    await UserRepository.createUser(email, hash);
-
-    res.json({ success: true });
-  },
-
-  async login(req, res) {
-    const { email, password } = req.body;
-
-    const user = await UserRepository.findByEmail(email);
-    if (!user) return res.status(401).json({ error: "Invalid credentials" });
-
-    const match = await bcrypt.compare(password, user.password_hash);
-    if (!match) return res.status(401).json({ error: "Invalid credentials" });
-
-    const token = jwt.sign({ userId: user.id }, SECRET, { expiresIn: "7d" });
-
-    res.json({ token });
-  },
-
-  async profile(req, res) {
-    const user = await UserRepository.findById(req.userId);
-    res.json(user);
+  const existingUser = await User.findOne({ where: { email } });
+  if (existingUser) {
+    return res.status(400).json({ message: "User already exists!" });
   }
+
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const user = await User.create({ email, password: hashedPassword });
+
+  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "1h" });
+  res.json({ token });
+};
+
+// Login user
+exports.login = async (req, res) => {
+  const { email, password } = req.body;
+
+  const user = await User.findOne({ where: { email } });
+  if (!user) {
+    return res.status(400).json({ message: "Invalid email or password!" });
+  }
+
+  const isMatch = await bcrypt.compare(password, user.password);
+  if (!isMatch) {
+    return res.status(400).json({ message: "Invalid email or password!" });
+  }
+
+  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "1h" });
+  res.json({ token });
 };
