@@ -48,7 +48,7 @@
         '@radix-ui/react-accordion@1.2.3': '@radix-ui/react-accordion',
         '@': path.resolve(__dirname, './src'),
       },
-    },
+     },
     build: {
       target: 'esnext',
       outDir: 'build',
@@ -56,9 +56,9 @@
     server: {
       host: '0.0.0.0',
       port: 3000,
-      open: true,
+      open: false,
       proxy: {
-    '/backend': 'http://127.0.0.1:8000'
+    '/backend': 'http://backend:8000'
   }
-    },
+},
   });

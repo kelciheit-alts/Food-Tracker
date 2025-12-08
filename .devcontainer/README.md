@@ -35,26 +35,47 @@ project-root/
 ├── backend/
 │   ├── Dockerfile
 │   ├── package.json
+│   ├── package-lock.json
+│   ├── node_modules/
 │   ├── src/
 │   │   ├── index.js
 │   │   ├── db/
 │   │   │   ├── database.js
 │   │   │   └── schema.sql
+│   │   ├── middleware/
+│   │   │   └── authMiddleware.js
 │   │   ├── models/
-│   │   │   └── Task.js
+│   │   │   └── FoodEntry.js
+│   │   │   └── Goal.js
+│   │   │   └── Meal.js
+│   │   │   └── User.js
 │   │   ├── repositories/
-│   │   │   └── TaskRepository.js
+│   │   │   └── FoodEntryRepository.js
+│   │   │   └── GoalRepository.js
+│   │   │   └── MealRepository.js
+│   │   │   └── UserRepository.js
 │   │   └── controllers/
-│   │       └── TaskController.js
+│   │       └── AuthController.js
+│   │       └── FoodEntryController.js
+│   │       └── GoalController.js
+│   │       └── MealController.js
 │   └── tests/
 │
-web-app/
+└── web-app/
 │   ├── Dockerfile
 │   ├── package.json
-│   ├── public/
+│   ├── packagelock.json
+│   ├── index.html
+│   ├── vite.config.ts
+│   ├── node_modules/
 │   └── src/
 │       ├── data/
-│       │   ├── models/Task.ts
+│       │   ├── models/DayMealData.ts
+│       │   ├── models/FoodEntry.ts
+│       │   ├── models/Meal.ts
+│       │   ├── models/MealTemplate.ts
+│       │   ├── models/User.ts
+│       │   ├── models/UserGoals.ts
 │       │   ├── repositories/authStorage.ts 
 │       │   ├── repositories/goalStorage.ts 
 │       │   ├── repositories/mealStorage.ts 
@@ -63,7 +84,16 @@ web-app/
 │       ├── styles/
 │       │   └── global.css
 │       ├── viewmodels/
-│       │   └── useTasksVM.ts
+│       │   └── CalendarPageVM.ts
+│       │   └── DailyMealTrackerVM.ts
+│       │   └── GoalsConfigVM.ts
+│       │   └── HomePageVM.ts
+│       │   └── LoginPageVM.ts
+│       │   └── MealPageVM.ts
+│       │   └── MealSectionVM.ts
+│       │   └── NavigationVM.ts
+│       │   └── SavedMealsPanelVM.ts
+│       │   └── SignUpPageVM.ts
 │       ├── views/
 │       │   └── components/
 │       │   │   └── figma/

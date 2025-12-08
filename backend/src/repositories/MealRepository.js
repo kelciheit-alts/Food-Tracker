@@ -1,20 +1,40 @@
 const db = require("../db/database");
 
 module.exports = {
-  getGoals(userId) {
-    return db.get("SELECT * FROM user_goals WHERE user_id = ?", [userId]);
+  getMealsForDate(userId, date) {
+    return new Promise((resolve, reject) => {
+      db.all(
+        `SELECT * FROM meals WHERE user_id = ? AND date = ?`,
+        [userId, date],
+        (err, rows) => {
+          if (err) reject(err);
+          else resolve(rows);
+        }
+      );
+    });
   },
 
-  upsertGoals(userId, calories, protein, carbs, fat) {
-    return db.run(
-      `INSERT INTO user_goals (user_id, daily_calories, daily_protein, daily_carbs, daily_fat)
-       VALUES (?, ?, ?, ?, ?)
-       ON CONFLICT(user_id) DO UPDATE SET
-         daily_calories = excluded.daily_calories,
-         daily_protein = excluded.daily_protein,
-         daily_carbs = excluded.daily_carbs,
-         daily_fat = excluded.daily_fat`,
-      [userId, calories, protein, carbs, fat]
-    );
+  createMealsForDate(userId, date) {
+    const mealNames = ["Breakfast", "Lunch", "Dinner", "Snacks"];
+
+    return new Promise((resolve, reject) => {
+      db.serialize(() => {
+        mealNames.forEach((name) => {
+          db.run(
+            `INSERT INTO meals (user_id, date, name) VALUES (?, ?, ?)`,
+            [userId, date, name]
+          );
+        });
+
+        db.all(
+          `SELECT * FROM meals WHERE user_id = ? AND date = ?`,
+          [userId, date],
+          (err, rows) => {
+            if (err) reject(err);
+            else resolve(rows);
+          }
+        );
+      });
+    });
   }
 };

@@ -17,7 +17,26 @@ CREATE TABLE IF NOT EXISTS user_goals (
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
--- MEALS (ex: breakfast, lunch, dinner)
+-- ------------------------------
+-- FOOD DATABASE (global + user custom)
+-- ------------------------------
+CREATE TABLE IF NOT EXISTS foods (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  calories INTEGER NOT NULL,
+  protein REAL NOT NULL,
+  carbs REAL NOT NULL,
+  fat REAL NOT NULL,
+  sodium REAL,
+  sugar REAL,
+  serving TEXT,
+  user_id INTEGER, -- NULL for default foods  
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- ------------------------------
+-- MEAL (breakfast, lunch, etc.)
+-- ------------------------------
 CREATE TABLE IF NOT EXISTS meals (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
@@ -26,14 +45,13 @@ CREATE TABLE IF NOT EXISTS meals (
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
--- FOOD ENTRIES (foods inside each meal)
+-- ------------------------------
+-- FOOD ENTRIES (foods inside meals)
+-- ------------------------------
 CREATE TABLE IF NOT EXISTS food_entries (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    meal_id INTEGER NOT NULL,
-    name TEXT NOT NULL,
-    calories INTEGER NOT NULL,
-    protein INTEGER DEFAULT 0,
-    carbs INTEGER DEFAULT 0,
-    fat INTEGER DEFAULT 0,
-    FOREIGN KEY (meal_id) REFERENCES meals(id)
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  meal_id INTEGER NOT NULL,
+  food_id INTEGER NOT NULL,
+  FOREIGN KEY (meal_id) REFERENCES meals(id),
+  FOREIGN KEY (food_id) REFERENCES foods(id)
 );

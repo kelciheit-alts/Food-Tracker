@@ -9,11 +9,9 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./backend:/backend
-      - backend-node-modules:/backend/node_modules
-      - sqlite-data:/backend/src/db
+      - ./backend/src:/backend/src
     environment:
-      - NODE_ENV=development
+      - ./backend/.env
     depends_on:
       - sqlite
 

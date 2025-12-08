@@ -61,41 +61,43 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-amber-50 flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          {step !== 'success' && (
-            <button
-              onClick={onBackToLogin}
-              className="flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-6 transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Login
-            </button>
-          )}
+    <div className="min-h-screen bg-white relative overflow-hidden flex items-center justify-center px-4">
+      {/* Yellow geometric background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div 
+          className="absolute top-0 left-0 w-[70%] h-full bg-[#D4A539]"
+          style={{
+            clipPath: 'polygon(0 0, 100% 0, 60% 100%, 0 100%)'
+          }}
+        ></div>
+      </div>
 
-          <div className="flex flex-col items-center mb-8">
-            <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mb-4">
-              {step === 'success' ? (
-                <CheckCircle className="w-8 h-8 text-white" />
-              ) : (
-                <Utensils className="w-8 h-8 text-white" />
-              )}
-            </div>
-            <h1 className="text-gray-900">
-              {step === 'email' && 'Reset Password'}
-              {step === 'reset' && 'Create New Password'}
-              {step === 'success' && 'Password Reset!'}
-            </h1>
-            <p className="text-gray-600 mt-2 text-center">
-              {step === 'email' && 'Enter your email to reset your password'}
-              {step === 'reset' && 'Enter your new password'}
-              {step === 'success' && 'Your password has been successfully reset'}
-            </p>
-          </div>
+      {/* Content */}
+      <div className="relative z-10 w-full max-w-md">
+        {step !== 'success' && (
+          <button
+            onClick={onBackToLogin}
+            className="flex items-center gap-2 text-[#2C3E5C] hover:text-[#D4A539] mb-6 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Login
+          </button>
+        )}
+
+        <div className="bg-[#D4C5E8] rounded-2xl border-4 border-black p-8">
+          <h2 className="text-2xl text-[#2C3E5C] mb-2">
+            {step === 'email' && 'Reset Password'}
+            {step === 'reset' && 'Create New Password'}
+            {step === 'success' && 'Password Reset!'}
+          </h2>
+          <p className="text-[#2C3E5C] mb-6">
+            {step === 'email' && 'Enter your email to reset your password'}
+            {step === 'reset' && 'Enter your new password'}
+            {step === 'success' && 'Your password has been successfully reset'}
+          </p>
 
           {error && (
-            <div className="mb-6 p-3 bg-red-50 border border-red-200 rounded-lg">
+            <div className="mb-6 p-3 bg-red-100 border-2 border-red-500 rounded-lg">
               <p className="text-red-700">{error}</p>
             </div>
           )}
@@ -103,7 +105,7 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
           {step === 'email' && (
             <form onSubmit={handleEmailSubmit} className="space-y-6">
               <div>
-                <label htmlFor="email" className="block text-gray-700 mb-2">
+                <label htmlFor="email" className="block text-[#2C3E5C] mb-2">
                   Email
                 </label>
                 <input
@@ -111,7 +113,7 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-4 py-3 bg-white bg-opacity-60 border-2 border-[#2C3E5C] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A539] focus:border-transparent"
                   placeholder="you@example.com"
                   required
                 />
@@ -119,7 +121,7 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
 
               <button
                 type="submit"
-                className="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors"
+                className="w-full bg-[#D4A539] text-[#2C3E5C] py-3 rounded-lg hover:bg-[#C49530] transition-colors border-2 border-[#2C3E5C]"
               >
                 Continue
               </button>
@@ -128,12 +130,12 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
 
           {step === 'reset' && (
             <form onSubmit={handleResetSubmit} className="space-y-6">
-              <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg mb-4">
+              <div className="p-3 bg-blue-100 border-2 border-blue-500 rounded-lg mb-4">
                 <p className="text-blue-700">Resetting password for: {email}</p>
               </div>
 
               <div>
-                <label htmlFor="newPassword" className="block text-gray-700 mb-2">
+                <label htmlFor="newPassword" className="block text-[#2C3E5C] mb-2">
                   New Password
                 </label>
                 <input
@@ -141,15 +143,15 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
                   type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-4 py-3 bg-white bg-opacity-60 border-2 border-[#2C3E5C] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A539] focus:border-transparent"
                   placeholder="••••••••"
                   required
                 />
-                <p className="text-gray-600 mt-1">Minimum 6 characters</p>
+                <p className="text-[#2C3E5C] mt-1">Minimum 6 characters</p>
               </div>
 
               <div>
-                <label htmlFor="confirmPassword" className="block text-gray-700 mb-2">
+                <label htmlFor="confirmPassword" className="block text-[#2C3E5C] mb-2">
                   Confirm Password
                 </label>
                 <input
@@ -157,7 +159,7 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-4 py-3 bg-white bg-opacity-60 border-2 border-[#2C3E5C] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A539] focus:border-transparent"
                   placeholder="••••••••"
                   required
                 />
@@ -165,7 +167,7 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
 
               <button
                 type="submit"
-                className="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors"
+                className="w-full bg-[#D4A539] text-[#2C3E5C] py-3 rounded-lg hover:bg-[#C49530] transition-colors border-2 border-[#2C3E5C]"
               >
                 Reset Password
               </button>
@@ -174,7 +176,7 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
 
           {step === 'success' && (
             <div className="space-y-6">
-              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+              <div className="p-4 bg-green-100 border-2 border-green-500 rounded-lg">
                 <p className="text-green-700 text-center">
                   You can now sign in with your new password
                 </p>
@@ -182,7 +184,7 @@ export function ForgotPasswordPage({ onBackToLogin }: ForgotPasswordPageProps) {
 
               <button
                 onClick={onBackToLogin}
-                className="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors"
+                className="w-full bg-[#D4A539] text-[#2C3E5C] py-3 rounded-lg hover:bg-[#C49530] transition-colors border-2 border-[#2C3E5C]"
               >
                 Back to Login
               </button>

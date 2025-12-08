@@ -6,19 +6,25 @@ const path = require("path");
 
 const AuthController = require("./controllers/AuthController");
 const GoalRepository = require("./repositories/GoalRepository");
+const FoodRepository = require("./repositories/FoodRepository");
 const MealRepository = require("./repositories/MealRepository");
 const FoodEntryRepository = require("./repositories/FoodEntryRepository");
+const authMiddleware = require("./middleware/authMiddleware");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// --- AUTH ---
+// ------------------------
+// AUTH
+// ------------------------
 app.post("/auth/register", AuthController.register);
 app.post("/auth/login", AuthController.login);
 app.get("/auth/me", authMiddleware, AuthController.profile);
 
-// --- GOALS ---
+// ------------------------
+// GOALS
+// ------------------------
 app.get("/goals", authMiddleware, async (req, res) => {
   const goals = await GoalRepository.getGoals(req.userId);
   res.json(goals);
@@ -33,19 +39,51 @@ db.serialize(() => {
   });
 });
 
-// --- FOOD ENTRIES ---
+// ------------------------
+// FOOD DATABASE
+// ------------------------
+app.get("/foods", authMiddleware, async (req, res) => {
+  const foods = await FoodRepository.getAllFoods(req.userId);
+  res.json(foods);
+});
+
+app.post("/foods/custom", authMiddleware, async (req, res) => {
+  const food = await FoodRepository.createCustomFood(req.userId, req.body);
+  res.json(food);
+});
+
+// ------------------------
+// MEALS FOR DATE
+// ------------------------
+app.get("/meals/:date", authMiddleware, async (req, res) => {
+  const { date } = req.params;
+
+  let meals = await MealRepository.getMealsForDate(req.userId, date);
+  if (meals.length === 0) {
+    meals = await MealRepository.createMealsForDate(req.userId, date);
+  }
+
+  res.json(meals);
+});
+
+// ------------------------
+// FOOD ENTRIES
+// ------------------------
 app.get("/entries/:mealId", authMiddleware, async (req, res) => {
-  const list = await FoodEntryRepository.getEntries(req.params.mealId);
-  res.json(list);
+  const items = await FoodEntryRepository.getEntries(req.params.mealId);
+  res.json(items);
 });
 
 app.post("/entries", authMiddleware, async (req, res) => {
-  const { mealId, name, calories, protein, carbs, fat } = req.body;
-  await FoodEntryRepository.createEntry(mealId, name, calories, protein, carbs, fat);
-  res.json({ success: true });
+  const { mealId, foodId } = req.body;
+  const entry = await FoodEntryRepository.addFoodToMeal(mealId, foodId);
+  res.json(entry);
 });
 
-// Example route
+
+// ------------------------
+// EXAMPLE ROUTE
+// ------------------------
 app.get("/", (req, res) => {
   res.send("Backend Running");
 });

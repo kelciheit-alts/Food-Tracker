@@ -23,7 +23,7 @@ export function GoalsConfig({ userId, onClose }: GoalsConfigProps) {
       <div className="bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Target className="w-6 h-6 text-orange-500" />
+            <Target className="w-6 h-6 text-[#D4A539]" />
             <h2 className="text-gray-900">Daily Goals</h2>
           </div>
           <button onClick={onClose} className="p-1 hover:bg-gray-100 rounded transition-colors">
@@ -38,7 +38,7 @@ export function GoalsConfig({ userId, onClose }: GoalsConfigProps) {
               type="number"
               value={goals.maxCalories}
               onChange={(e) => setGoals({ ...goals, maxCalories: parseInt(e.target.value) || 0 })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A539]"
             />
           </div>
 
@@ -48,7 +48,7 @@ export function GoalsConfig({ userId, onClose }: GoalsConfigProps) {
               type="number"
               value={goals.maxProtein}
               onChange={(e) => setGoals({ ...goals, maxProtein: parseInt(e.target.value) || 0 })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A539]"
             />
           </div>
 
@@ -58,7 +58,7 @@ export function GoalsConfig({ userId, onClose }: GoalsConfigProps) {
               type="number"
               value={goals.maxCarbs}
               onChange={(e) => setGoals({ ...goals, maxCarbs: parseInt(e.target.value) || 0 })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A539]"
             />
           </div>
 
@@ -68,7 +68,7 @@ export function GoalsConfig({ userId, onClose }: GoalsConfigProps) {
               type="number"
               value={goals.maxFat}
               onChange={(e) => setGoals({ ...goals, maxFat: parseInt(e.target.value) || 0 })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A539]"
             />
           </div>
 
@@ -78,7 +78,7 @@ export function GoalsConfig({ userId, onClose }: GoalsConfigProps) {
               type="number"
               value={goals.maxSodium}
               onChange={(e) => setGoals({ ...goals, maxSodium: parseInt(e.target.value) || 0 })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A539]"
             />
           </div>
 
@@ -88,7 +88,7 @@ export function GoalsConfig({ userId, onClose }: GoalsConfigProps) {
               type="number"
               value={goals.maxSugar}
               onChange={(e) => setGoals({ ...goals, maxSugar: parseInt(e.target.value) || 0 })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4A539]"
             />
           </div>
         </div>
@@ -102,7 +102,7 @@ export function GoalsConfig({ userId, onClose }: GoalsConfigProps) {
           </button>
           <button
             onClick={handleSave}
-            className="flex-1 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
+            className="flex-1 py-2 bg-[#D4A539] text-white rounded-lg hover:bg-[#C49530] transition-colors"
           >
             Save Goals
           </button>

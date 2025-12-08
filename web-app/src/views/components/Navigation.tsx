@@ -29,8 +29,8 @@ export function Navigation({ currentPage, onNavigate, userEmail, onSignOut }: Na
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-2">
-              <UtensilsCrossed className="w-6 h-6 text-orange-500" />
-              <span className="text-gray-900">MealPlanner</span>
+              <UtensilsCrossed className="w-6 h-6 text-[#D4A539]" />
+              <span className="text-[#2C3E5C]">Food Tracker</span>
             </div>
 
             <div className="hidden md:flex gap-6">
@@ -38,7 +38,7 @@ export function Navigation({ currentPage, onNavigate, userEmail, onSignOut }: Na
                 onClick={() => onNavigate('home')}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
                   currentPage === 'home'
-                    ? 'bg-orange-50 text-orange-600'
+                    ? 'bg-[#D4C5E8] text-[#2C3E5C]'
                     : 'text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -50,7 +50,7 @@ export function Navigation({ currentPage, onNavigate, userEmail, onSignOut }: Na
                 onClick={() => onNavigate('tracker')}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
                   currentPage === 'tracker'
-                    ? 'bg-orange-50 text-orange-600'
+                    ? 'bg-[#D4C5E8] text-[#2C3E5C]'
                     : 'text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -62,7 +62,7 @@ export function Navigation({ currentPage, onNavigate, userEmail, onSignOut }: Na
                 onClick={() => onNavigate('calendar')}
                 className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
                   currentPage === 'calendar'
-                    ? 'bg-orange-50 text-orange-600'
+                    ? 'bg-[#D4C5E8] text-[#2C3E5C]'
                     : 'text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -77,7 +77,7 @@ export function Navigation({ currentPage, onNavigate, userEmail, onSignOut }: Na
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors"
             >
-              <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
+              <div className="w-8 h-8 bg-[#D4A539] rounded-full flex items-center justify-center">
                 <User className="w-4 h-4 text-white" />
               </div>
               <Menu className="w-4 h-4 text-gray-600" />
@@ -109,7 +109,7 @@ export function Navigation({ currentPage, onNavigate, userEmail, onSignOut }: Na
           <button
             onClick={() => onNavigate('home')}
             className={`flex flex-col items-center gap-1 px-4 py-2 ${
-              currentPage === 'home' ? 'text-orange-600' : 'text-gray-600'
+              currentPage === 'home' ? 'text-[#D4A539]' : 'text-gray-600'
             }`}
           >
             <Home className="w-5 h-5" />
@@ -119,7 +119,7 @@ export function Navigation({ currentPage, onNavigate, userEmail, onSignOut }: Na
           <button
             onClick={() => onNavigate('tracker')}
             className={`flex flex-col items-center gap-1 px-4 py-2 ${
-              currentPage === 'tracker' ? 'text-orange-600' : 'text-gray-600'
+              currentPage === 'tracker' ? 'text-[#D4A539]' : 'text-gray-600'
             }`}
           >
             <Utensils className="w-5 h-5" />
@@ -129,7 +129,7 @@ export function Navigation({ currentPage, onNavigate, userEmail, onSignOut }: Na
           <button
             onClick={() => onNavigate('calendar')}
             className={`flex flex-col items-center gap-1 px-4 py-2 ${
-              currentPage === 'calendar' ? 'text-orange-600' : 'text-gray-600'
+              currentPage === 'calendar' ? 'text-[#D4A539]' : 'text-gray-600'
             }`}
           >
             <Calendar className="w-5 h-5" />
