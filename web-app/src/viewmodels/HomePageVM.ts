@@ -9,6 +9,8 @@ export function createHomePageVM(userId: string) {
   const todayTotals = getDailyTotals(userId, today);
   const userGoals = getUserGoals(userId);
 
+  // Memory
+  
   const last7Days = Array.from({ length: 7 }, (_, i) => {
     const date = new Date(today);
     date.setDate(date.getDate() - (6 - i));
@@ -17,6 +19,8 @@ export function createHomePageVM(userId: string) {
       totals: getDailyTotals(userId, date),
     };
   });
+
+  // Weekly Macro Trends
 
   const weeklyAvg = last7Days.reduce(
     (acc, day) => ({
@@ -28,8 +32,12 @@ export function createHomePageVM(userId: string) {
     { calories: 0, protein: 0, carbs: 0, fat: 0 },
   );
 
+  // Avg Calories
+
   const calorieChange = ((todayTotals.calories - weeklyAvg.calories) / weeklyAvg.calories) * 100;
   const proteinChange = ((todayTotals.protein - weeklyAvg.protein) / weeklyAvg.protein) * 100;
+
+  // Macro Data - Bar Chart & Pie Chart
 
   const macroData = [
     { name: 'Protein', value: todayTotals.protein, color: '#3b82f6' },
